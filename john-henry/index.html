@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181918">
+  <title>John Henry · Sid Stories</title>
+</head>
+<body>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <header><a href="/">Sid Stories</a><span id="chapter"></span><button id="sound" aria-pressed="false">Sound off</button></header>
+  <main>
+    <section id="panel" aria-labelledby="title">
+      <h1 id="title" tabindex="-1">John Henry</h1>
+      <p id="line">Appalachia, 1870s. The railroad has reached the mountain.</p>
+      <div id="race" hidden></div>
+      <div id="timing" hidden><div id="track" aria-hidden="true"><i></i><b></b></div><p id="cue" aria-live="polite"></p></div>
+      <div id="actions"></div>
+    </section>
+    <div id="walk" hidden>
+      <p id="waypoint"></p>
+      <div id="arrows" aria-label="Movement controls">
+        <button data-move="left" aria-label="Step left">←</button>
+        <button data-move="forward" aria-label="Walk forward">↑</button>
+        <button data-move="back" aria-label="Step back">↓</button>
+        <button data-move="right" aria-label="Step right">→</button>
+      </div>
+      <small>WASD or arrow keys · or hold a button</small>
+    </div>
+  </main>
+  <script type="module" src="/john-henry/main.js"></script>
+</body>
+</html>

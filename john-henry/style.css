@@ -1,0 +1,33 @@
+:root{color-scheme:dark;font-family:Inter,sans-serif;color:#f9eedc;background:#181918;--brass:#ffd089;--muted:#e1cdb1}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh}
+canvas{position:fixed;inset:0;width:100%;height:100%;background:#242825}
+header,main{position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:clamp(.75rem,3vw,2rem);background:linear-gradient(#101110e8,transparent)}
+header a{color:inherit;text-underline-offset:.25em;font-size:.88rem}
+#chapter{font-size:.75rem;color:var(--muted);text-align:center}
+main{min-height:calc(100svh - 6rem);display:flex;align-items:flex-end;padding:clamp(.75rem,4vw,3rem);pointer-events:none}
+#panel,#walk{pointer-events:auto;background:#181613f5;border:1px solid #82694c;padding:clamp(1rem,3vw,1.85rem);width:min(100%,40rem);box-shadow:0 12px 40px #0005}
+#walk{width:auto}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2.3rem,8vw,5rem);line-height:.86;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{color:var(--muted);line-height:1.45;margin:.8rem 0;max-width:55ch}
+#actions,#arrows{display:flex;gap:.45rem;flex-wrap:wrap}
+button{font:inherit;font-size:.85rem;color:inherit;background:#30251e;border:1px solid #94704a;padding:.65rem .85rem;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#493626}
+button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+#actions button:first-child{color:#1d140b;background:var(--brass)}
+#actions button:disabled{opacity:.55;cursor:default}
+#arrows button{min-width:44px;touch-action:none}
+#walk p{margin-top:0}
+small{display:block;margin-top:.55rem;color:var(--muted)}
+#track{position:relative;height:14px;background:#322920;border:1px solid #94704a;margin-top:.85rem}
+#track i{position:absolute;left:66%;right:14%;height:100%;background:#a0ac75}
+#track b{position:absolute;width:4px;top:-4px;height:20px;background:#fff4e0}
+#cue{min-height:1.45em}
+#race{display:grid;gap:.35rem;margin:.85rem 0}
+#race label{display:grid;grid-template-columns:7.5rem 1fr 4.5rem;align-items:center;gap:.4rem;font-size:.8rem;font-variant-numeric:tabular-nums}
+progress{width:100%;accent-color:var(--brass)}
+#race label:nth-child(2) progress{accent-color:#b9b8aa}
+@media(max-height:600px){main{min-height:calc(100svh - 4.5rem)}}
+::selection{background:var(--brass);color:#1d140b}
