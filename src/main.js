@@ -14,24 +14,12 @@ function closeTile(tile) {
   buttonOf(tile).setAttribute("aria-expanded", "false");
 }
 
-function openTile(tile) {
-  tile.classList.add("is-open");
-  buttonOf(tile).setAttribute("aria-expanded", "true");
-}
-
 document.addEventListener("keydown", (event) => {
   if (event.key === "Tab") usingKeyboard = true;
 });
 
 for (const tile of tiles) {
   const button = buttonOf(tile);
-
-  button.addEventListener("click", () => {
-    if (finePointer.matches) return;
-    const willOpen = !tile.classList.contains("is-open");
-    for (const other of tiles) closeTile(other);
-    if (willOpen) openTile(tile);
-  });
 
   button.addEventListener("focus", () => {
     if (usingKeyboard) tile.classList.add("is-key");
@@ -74,8 +62,3 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const hint = document.querySelector("#hint");
-if (hint && !finePointer.matches) {
-  hint.textContent =
-    "Two short games. Tap a tile to see what you do, and what you learn.";
-}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Next Spring</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="The swamp, the fence, and two yards"></canvas>
+    <div id="vignette"></div>
+    <div id="fade"></div>
+    <p id="chip" hidden>First spring</p>
+    <p id="approach" hidden></p>
+    <p id="prompt" hidden></p>
+    <button id="sound" type="button" aria-pressed="false">Sound off</button>
+
+    <section id="title">
+      <div class="panel">
+        <h1>Next<br />Spring</h1>
+        <p class="sub">A swamp, a fence, and the same weekend again.</p>
+        <p class="who">
+          You are Shrek. After the wedding, Donkey moved in next door.
+          Everyone agreed this was a mistake, especially you.
+          A rickety fence splits the swamp from his yard.
+          Every spring the rain knocks it half over.
+        </p>
+        <ul class="how">
+          <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys to walk</li>
+          <li>Drag the mouse to look around</li>
+          <li><kbd>E</kbd> at the loose rails, or at your door, when the season is ready</li>
+          <li><kbd>1</kbd> and <kbd>2</kbd> to choose. Press <kbd>E</kbd> twice if you would rather walk there on your own.</li>
+        </ul>
+        <button id="begin" type="button">Step outside</button>
+      </div>
+    </section>
+
+    <section id="card" hidden aria-live="polite">
+      <p class="kicker" id="kicker"></p>
+      <div id="prose"></div>
+      <div id="choices"></div>
+      <p id="hint" hidden></p>
+      <p id="payoff" hidden></p>
+      <div id="actions"></div>
+    </section>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

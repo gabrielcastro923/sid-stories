@@ -1,0 +1,16 @@
+{
+  "name": "next-spring",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host=:: --port 5173 --strictPort",
+    "check": "node scripts/check-story.mjs",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.3"
+  }
+}
