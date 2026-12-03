@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/sisyphus", "destination": "/sisyphus/index.html" },
-    { "source": "/next-spring", "destination": "/next-spring/index.html" }
+    { "source": "/next-spring", "destination": "/next-spring/index.html" },
+    { "source": "/siddhartha", "destination": "/siddhartha/index.html" }
   ]
 }

@@ -8,6 +8,7 @@ function rewriteGameRoutes(req) {
   const path = req.url?.split("?")[0];
   if (path === "/sisyphus" || path === "/sisyphus/") req.url = "/sisyphus/index.html";
   if (path === "/next-spring" || path === "/next-spring/") req.url = "/next-spring/index.html";
+  if (path === "/siddhartha" || path === "/siddhartha/") req.url = "/siddhartha/index.html";
 }
 
 function gameRoutes() {
@@ -36,6 +37,7 @@ export default defineConfig({
         main: resolve(root, "index.html"),
         sisyphus: resolve(root, "sisyphus/index.html"),
         nextSpring: resolve(root, "next-spring/index.html"),
+        siddhartha: resolve(root, "siddhartha/index.html"),
       },
     },
   },

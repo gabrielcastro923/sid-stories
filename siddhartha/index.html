@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Siddhartha</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23c4a574'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="topshade"></div>
+      <div id="shade"></div>
+      <p id="chapter"></p>
+      <button id="sound" type="button" aria-pressed="false">Sound</button>
+      <div id="catch"></div>
+
+      <section id="title">
+        <p class="kicker">A short walk beside a river</p>
+        <h1>Siddhartha</h1>
+        <p class="deck">
+          A Brahmin's son leaves the life laid out for him and comes, by a long way, to a river.
+          This takes about five minutes.
+        </p>
+        <div class="controls">
+          <p><kbd>W</kbd> <kbd>S</kbd> walk. <kbd>A</kbd> <kbd>D</kbd> turn. Drag to look.</p>
+          <p><kbd>E</kbd> listens, when you are close.</p>
+          <p>Click or <kbd>Space</kbd> reads on. <kbd>M</kbd> mutes.</p>
+        </div>
+        <button id="begin" class="btn" type="button">Begin the walk</button>
+      </section>
+
+      <section id="board" hidden>
+        <div class="frame">
+          <span id="badge"></span>
+          <canvas id="art" width="960" height="420"></canvas>
+          <div id="bar" aria-hidden="true"><div id="bar-fill"></div></div>
+        </div>
+        <div class="caption">
+          <p id="board-text" aria-live="polite"></p>
+          <p class="hint">Click or Space</p>
+        </div>
+      </section>
+
+      <section id="lines" hidden>
+        <p id="line-text" aria-live="polite"></p>
+        <p id="line-hint" class="hint"></p>
+      </section>
+
+      <section id="ending" hidden>
+        <p id="ending-text"></p>
+        <div class="row">
+          <button id="keep" class="btn" type="button">Keep walking</button>
+          <button id="again" class="btn" type="button">From the beginning</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
