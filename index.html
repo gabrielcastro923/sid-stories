@@ -6,20 +6,18 @@
     <title>Sid stories</title>
     <meta
       name="description"
-      content="Two short games: Sisyphus, and Next Spring. Peek at a tile to see what you do and what you learn."
+      content="Two short games: Sisyphus, and Next Spring. Peek at a glass tile to see what you do and what you learn."
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE14A' stroke='%23141414' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF7A18' stroke='%23141414' stroke-width='2'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121826'/%3E%3Crect x='6' y='6' width='20' height='20' rx='5' fill='none' stroke='%23ffffff' stroke-opacity='0.8'/%3E%3C/svg%3E"
     />
   </head>
   <body>
     <main class="page">
       <header class="mast">
-        <h1>
-          <span class="word-sid">Sid</span>
-          <span class="word-stories">stories</span>
-        </h1>
+        <p class="eyebrow">A short shelf</p>
+        <h1>Sid stories</h1>
         <p class="hint" id="hint">
           Two short games. Hover a tile, or tab to it, and it tells you what you
           do and what you learn.
@@ -36,60 +34,43 @@
             aria-labelledby="title-sisyphus"
             aria-describedby="teaser-sisyphus"
           >
-            <span class="stage">
-              <svg viewBox="0 0 480 340" role="img" aria-label="A person pushing a boulder up a hill">
-                <rect width="480" height="340" fill="#FF7A18" />
-                <circle cx="392" cy="62" r="34" fill="#FFE14A" stroke="#141414" stroke-width="6" />
-                <g fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round">
-                  <path d="M392 8 v16" />
-                  <path d="M392 100 v16" />
-                  <path d="M338 62 h16" />
-                  <path d="M430 62 h16" />
-                  <path d="M354 24 l11 11" />
-                  <path d="M419 89 l11 11" />
-                  <path d="M354 100 l11 -11" />
-                  <path d="M419 35 l11 -11" />
-                </g>
-                <g fill="#fff" stroke="#141414" stroke-width="6">
-                  <ellipse cx="78" cy="58" rx="34" ry="20" />
-                  <ellipse cx="108" cy="50" rx="26" ry="16" />
-                  <ellipse cx="58" cy="48" rx="18" ry="13" />
-                </g>
-                <path
-                  d="M0 214 C90 250 150 188 230 204 C320 222 360 156 480 168 L480 340 L0 340 Z"
-                  fill="#FFB703"
-                  stroke="#141414"
-                  stroke-width="6"
-                />
-                <ellipse cx="150" cy="292" rx="46" ry="14" fill="#F2A000" />
-                <ellipse cx="300" cy="300" rx="70" ry="16" fill="#F2A000" />
-                <circle cx="332" cy="168" r="70" fill="#6E665E" stroke="#141414" stroke-width="6" />
-                <path d="M286 150 q28 18 16 52" fill="none" stroke="#3E3934" stroke-width="5" stroke-linecap="round" />
-                <path d="M318 118 q34 22 22 58" fill="none" stroke="#3E3934" stroke-width="5" stroke-linecap="round" />
-                <ellipse cx="300" cy="142" rx="18" ry="10" fill="#fff" opacity="0.45" />
-                <path d="M156 248 l16 46" stroke="#141414" stroke-width="12" stroke-linecap="round" />
-                <path d="M196 246 l30 48" stroke="#141414" stroke-width="12" stroke-linecap="round" />
-                <ellipse cx="166" cy="298" rx="18" ry="9" fill="#141414" />
-                <ellipse cx="232" cy="298" rx="18" ry="9" fill="#141414" />
-                <rect x="142" y="176" width="74" height="82" rx="24" fill="#FF2E54" stroke="#141414" stroke-width="6" />
-                <circle cx="168" cy="156" r="30" fill="#FFC9A3" stroke="#141414" stroke-width="6" />
-                <path d="M142 154 C146 118 196 116 198 154 Z" fill="#141414" />
-                <circle cx="158" cy="156" r="3.5" fill="#141414" />
-                <circle cx="178" cy="156" r="3.5" fill="#141414" />
-                <path d="M158 170 q12 10 24 0" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" />
-                <path d="M208 198 Q258 176 286 150" fill="none" stroke="#141414" stroke-width="22" stroke-linecap="round" />
-                <path d="M196 222 Q252 206 292 184" fill="none" stroke="#141414" stroke-width="22" stroke-linecap="round" />
-                <path d="M208 198 Q258 176 286 150" fill="none" stroke="#FFC9A3" stroke-width="12" stroke-linecap="round" />
-                <path d="M196 222 Q252 206 292 184" fill="none" stroke="#FFC9A3" stroke-width="12" stroke-linecap="round" />
-                <circle cx="286" cy="150" r="11" fill="#FFC9A3" stroke="#141414" stroke-width="5" />
-                <circle cx="292" cy="184" r="11" fill="#FFC9A3" stroke="#141414" stroke-width="5" />
-              </svg>
+            <span class="glass">
+              <span class="scene">
+                <svg viewBox="0 0 400 400" role="img" aria-label="A stone on a rising slope">
+                  <defs>
+                    <linearGradient id="sky-s" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#2a211c" />
+                      <stop offset="0.55" stop-color="#8a5340" />
+                      <stop offset="1" stop-color="#e0a36a" />
+                    </linearGradient>
+                    <linearGradient id="slope" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#f0c49a" />
+                      <stop offset="1" stop-color="#8d4d2c" />
+                    </linearGradient>
+                    <radialGradient id="stone" cx="36%" cy="32%" r="68%">
+                      <stop offset="0" stop-color="#efe8de" />
+                      <stop offset="0.42" stop-color="#8d847a" />
+                      <stop offset="1" stop-color="#2e2925" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="400" height="400" fill="url(#sky-s)" />
+                  <polygon points="0,248 400,168 400,400 0,400" fill="url(#slope)" />
+                  <ellipse cx="262" cy="214" rx="86" ry="18" fill="#000" opacity="0.28" />
+                  <circle cx="258" cy="168" r="74" fill="url(#stone)" />
+                  <g fill="#1a120e">
+                    <circle cx="148" cy="196" r="16" />
+                    <path d="M128 214 h42 v52 h-42 z" />
+                    <path d="M166 228 L236 176 L248 188 L178 244 Z" />
+                    <path d="M132 262 l18 36 h16 l8 -28 z" />
+                  </g>
+                </svg>
+              </span>
               <p class="teaser" id="teaser-sisyphus">
                 Push a boulder up a hill and watch it roll back, then choose rage, numbness, or walking it on purpose. The work will be at your feet again, and the hour you spend on it is still yours.
               </p>
-            </span>
-            <span class="name" id="title-sisyphus">
-              <span class="name-main">Sisyphus</span>
+              <span class="name" id="title-sisyphus">
+                <span class="name-main">Sisyphus</span>
+              </span>
             </span>
           </button>
         </article>
@@ -103,65 +84,55 @@
             aria-labelledby="title-spring"
             aria-describedby="teaser-spring"
           >
-            <span class="stage">
-              <svg viewBox="0 0 480 340" role="img" aria-label="A spring fence, one new rail and one gap">
-                <rect width="480" height="340" fill="#24D0FF" />
-                <circle cx="424" cy="52" r="28" fill="#FFE14A" stroke="#141414" stroke-width="6" />
-                <g fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round">
-                  <path d="M424 8 v12" />
-                  <path d="M424 84 v12" />
-                  <path d="M380 52 h12" />
-                  <path d="M456 52 h12" />
-                </g>
-                <g fill="#fff" stroke="#141414" stroke-width="6">
-                  <ellipse cx="250" cy="46" rx="32" ry="18" />
-                  <ellipse cx="278" cy="40" rx="22" ry="14" />
-                  <ellipse cx="226" cy="38" rx="16" ry="11" />
-                </g>
-                <path d="M24 20 C70 70 36 110 96 138" fill="none" stroke="#6B3A1F" stroke-width="8" stroke-linecap="round" />
-                <g stroke="#141414" stroke-width="5">
-                  <circle cx="58" cy="62" r="13" fill="#FF4D8D" />
-                  <circle cx="84" cy="48" r="11" fill="#FF7AB6" />
-                  <circle cx="46" cy="42" r="9" fill="#FF4D8D" />
-                  <circle cx="72" cy="30" r="8" fill="#fff" />
-                </g>
-                <ellipse cx="240" cy="360" rx="340" ry="150" fill="#21D36A" stroke="#141414" stroke-width="6" />
-                <g fill="#C47B34" stroke="#141414" stroke-width="6">
-                  <rect x="46" y="150" width="18" height="118" rx="5" />
-                  <rect x="136" y="146" width="18" height="122" rx="5" />
-                  <rect x="226" y="150" width="18" height="118" rx="5" />
-                  <rect x="316" y="146" width="18" height="122" rx="5" />
-                  <rect x="406" y="150" width="18" height="118" rx="5" />
-                </g>
-                <g stroke="#141414" stroke-width="6">
-                  <rect x="58" y="168" width="86" height="16" rx="5" fill="#A86B32" />
-                  <rect x="148" y="164" width="86" height="18" rx="5" fill="#FFE14A" />
-                  <rect x="328" y="168" width="86" height="16" rx="5" fill="#A86B32" />
-                  <rect x="226" y="172" width="22" height="12" rx="4" fill="#A86B32" />
-                  <rect x="58" y="214" width="86" height="14" rx="4" fill="#A86B32" />
-                  <rect x="148" y="214" width="86" height="14" rx="4" fill="#A86B32" />
-                  <rect x="238" y="214" width="86" height="14" rx="4" fill="#A86B32" />
-                  <rect x="328" y="214" width="86" height="14" rx="4" fill="#A86B32" />
-                </g>
-                <g stroke="#141414" stroke-width="4" stroke-linecap="round">
-                  <path d="M120 312 v-16" stroke="#087a2b" stroke-width="5" />
-                  <circle cx="120" cy="290" r="9" fill="#fff" />
-                  <circle cx="120" cy="290" r="4" fill="#FF4D8D" stroke="none" />
-                  <path d="M300 308 v-14" stroke="#087a2b" stroke-width="5" />
-                  <circle cx="300" cy="288" r="8" fill="#fff" />
-                  <circle cx="300" cy="288" r="3.5" fill="#FFE14A" stroke="none" />
-                  <path d="M390 304 v-14" stroke="#087a2b" stroke-width="5" />
-                  <circle cx="390" cy="284" r="8" fill="#fff" />
-                  <circle cx="390" cy="284" r="3.5" fill="#FF4D8D" stroke="none" />
-                </g>
-              </svg>
+            <span class="glass">
+              <span class="scene">
+                <svg viewBox="0 0 400 400" role="img" aria-label="A shared fence with one new rail and one gap">
+                  <defs>
+                    <linearGradient id="sky-n" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#16324a" />
+                      <stop offset="1" stop-color="#8fd0ea" />
+                    </linearGradient>
+                    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#7dcea0" />
+                      <stop offset="1" stop-color="#2f7a49" />
+                    </linearGradient>
+                    <linearGradient id="rail-new" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#f3e2b0" />
+                      <stop offset="1" stop-color="#c9a15a" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="400" height="400" fill="url(#sky-n)" />
+                  <circle cx="312" cy="78" r="28" fill="#f4e2b0" opacity="0.9" />
+                  <polygon points="0,230 400,188 400,400 0,400" fill="url(#field)" />
+                  <g>
+                    <rect x="54" y="168" width="12" height="96" fill="#a56b3d" />
+                    <rect x="66" y="168" width="5" height="96" fill="#6b4124" />
+                    <rect x="128" y="160" width="12" height="108" fill="#a56b3d" />
+                    <rect x="140" y="160" width="5" height="108" fill="#6b4124" />
+                    <rect x="202" y="168" width="12" height="96" fill="#a56b3d" />
+                    <rect x="214" y="168" width="5" height="96" fill="#6b4124" />
+                    <rect x="276" y="160" width="12" height="108" fill="#a56b3d" />
+                    <rect x="288" y="160" width="5" height="108" fill="#6b4124" />
+                    <rect x="350" y="168" width="12" height="96" fill="#a56b3d" />
+                    <rect x="362" y="168" width="5" height="96" fill="#6b4124" />
+                    <rect x="70" y="188" width="60" height="10" fill="#7a4a2a" />
+                    <rect x="144" y="180" width="60" height="12" fill="url(#rail-new)" />
+                    <rect x="216" y="188" width="18" height="8" fill="#7a4a2a" />
+                    <rect x="292" y="188" width="60" height="10" fill="#7a4a2a" />
+                    <rect x="70" y="228" width="60" height="8" fill="#6d4328" />
+                    <rect x="144" y="228" width="60" height="8" fill="#6d4328" />
+                    <rect x="218" y="228" width="60" height="8" fill="#6d4328" />
+                    <rect x="292" y="228" width="60" height="8" fill="#6d4328" />
+                  </g>
+                </svg>
+              </span>
               <p class="teaser" id="teaser-spring">
                 Each spring, fix a shared fence or skip it — Donkey remembers. In a one-time dilemma betrayal looks clever; when you will see each other next spring, showing up wins, and forgiving one honest miss works better than keeping score.
               </p>
-            </span>
-            <span class="name" id="title-spring">
-              <span class="name-main">Next Spring</span>
-              <span class="kicker">Shrek and Donkey</span>
+              <span class="name" id="title-spring">
+                <span class="name-main">Next Spring</span>
+                <span class="kicker">Shrek and Donkey</span>
+              </span>
             </span>
           </button>
         </article>

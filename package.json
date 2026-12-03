@@ -9,8 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/fredoka": "^5.2.8",
-    "@fontsource/nunito": "^5.2.6"
+    "@fontsource/outfit": "^5.2.8"
   },
   "devDependencies": {
     "vite": "^6.3.5"

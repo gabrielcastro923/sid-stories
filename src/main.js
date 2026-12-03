@@ -1,6 +1,6 @@
-import "@fontsource/fredoka/latin-700.css";
-import "@fontsource/nunito/latin-700.css";
-import "@fontsource/nunito/latin-800.css";
+import "@fontsource/outfit/latin-500.css";
+import "@fontsource/outfit/latin-600.css";
+import "@fontsource/outfit/latin-700.css";
 import "./style.css";
 
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
