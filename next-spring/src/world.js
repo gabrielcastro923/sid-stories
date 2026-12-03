@@ -1140,7 +1140,7 @@ export class World {
     if (this.keys.has('KeyA') || this.keys.has('ArrowLeft')) ix -= 1
     if (this.keys.has('KeyD') || this.keys.has('ArrowRight')) ix += 1
     this._forward.set(Math.sin(this.orbit), 0, Math.cos(this.orbit))
-    this._right.set(this._forward.z, 0, -this._forward.x)
+    this._right.set(-this._forward.z, 0, this._forward.x)
     this._move.set(0, 0, 0)
     this._move.addScaledVector(this._forward, iz)
     this._move.addScaledVector(this._right, ix)
