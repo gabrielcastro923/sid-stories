@@ -139,11 +139,178 @@ export function createWorld(canvas) {
   campLight.position.set(1.1,.65,-35.4);
   scene.add(campLight);
 
-  const hammer = new T.Group();
-  camera.add(hammer);
-  scene.add(camera);
-  cylinder(.023,.031,.56,'#a67950',0,0,0,hammer);
-  box(.29,.13,.14,'#8a918a',0,.29,0,hammer);
+  const group = (parent, x = 0, y = 0, z = 0) => {
+    const joint = new T.Group();
+    joint.position.set(x, y, z);
+    parent.add(joint);
+    return joint;
+  };
+  const skin = "#633a29",
+    denim = "#304859",
+    linen = "#ead3a4";
+  function oval(parent, color, x, y, z, width, height, depth) {
+    const shape = mesh(new T.SphereGeometry(1, 14, 10), color, x, y, z, parent);
+    shape.scale.set(width, height, depth);
+    return shape;
+  }
+  function sledge(parent) {
+    const tool = group(parent);
+    cylinder(0.032, 0.041, 1.16, "#bc7641", 0, 0.48, 0, tool);
+    box(0.18, 0.18, 0.32, "#474e53", 0, 1, 0, tool);
+    for (const side of [-1, 1]) {
+      cylinder(
+        0.112,
+        0.112,
+        0.045,
+        "#acb1ae",
+        0,
+        1,
+        side * 0.17,
+        tool,
+        8,
+      ).rotation.x = Math.PI / 2;
+    }
+    return tool;
+  }
+  const john = group(scene);
+  const body = group(john);
+  const limbs = [];
+  let carried;
+  cylinder(0.34, 0.235, 0.58, linen, 0, 1.23, 0, body).scale.z = 0.66;
+  oval(body, linen, 0, 1.48, 0, 0.39, 0.14, 0.22);
+  oval(body, denim, 0, 0.91, 0, 0.265, 0.18, 0.19);
+  cylinder(0.115, 0.12, 0.23, skin, 0, 1.6, 0, body);
+  oval(body, skin, 0, 1.78, 0, 0.155, 0.195, 0.156);
+  oval(body, "#251d1a", 0, 1.86, 0.026, 0.161, 0.143, 0.155);
+  cylinder(0.176, 0.177, 0.064, "#ac3827", 0, 1.84, 0, body);
+  box(0.068, 0.27, 0.028, "#ac3827", 0.05, 1.72, 0.16, body).rotation.z = 0.31;
+  for (const side of [-1, 1]) {
+    oval(body, skin, side * 0.15, 1.77, 0, 0.032, 0.052, 0.022);
+    box(
+      0.052,
+      0.62,
+      0.035,
+      "#60402b",
+      side * 0.15,
+      1.25,
+      0.166,
+      body,
+    ).rotation.x = 0.11;
+    const hip = group(body, side * 0.134, 0.92);
+    cylinder(0.12, 0.091, 0.43, denim, 0, -0.21, 0, hip);
+    const knee = group(hip, 0, -0.42);
+    cylinder(0.093, 0.071, 0.39, denim, 0, -0.19, 0, knee);
+    oval(knee, "#39271e", 0, -0.4, -0.055, 0.099, 0.1, 0.17);
+    const arm = group(body, side * 0.36, 1.44);
+    oval(arm, linen, 0, -0.09, 0, 0.144, 0.2, 0.13);
+    cylinder(0.13, 0.13, 0.055, "#cdb388", 0, -0.21, 0, arm);
+    oval(arm, skin, 0, -0.31, 0, 0.09, 0.16, 0.088);
+    const elbow = group(arm, 0, -0.39);
+    elbow.rotation.x = 0.36;
+    cylinder(0.084, 0.056, 0.3, skin, 0, -0.15, 0, elbow);
+    oval(elbow, skin, 0, -0.32, 0, 0.075, 0.098, 0.075);
+    if (side === 1) {
+      carried = sledge(elbow);
+      carried.position.set(0.02, -0.32, -0.26);
+      carried.rotation.x = 1.22;
+    }
+    limbs.push({ hip, knee, arm, side });
+  }
+  const shade = oval(john, "#211b16", 0, 0.004, 0, 0.54, 0.012, 0.39);
+  shade.material = new T.MeshBasicMaterial({
+    color: "#201915",
+    transparent: true,
+    opacity: 0.42,
+  });
+  const hammer = sledge(scene);
+  const arms = [];
+  for (const side of [-1, 1]) {
+    const hand = oval(
+      hammer,
+      skin,
+      0,
+      side === 1 ? 0.22 : 0,
+      0,
+      0.078,
+      0.083,
+      0.07,
+    );
+    for (let i = 0; i < 4; i++)
+      oval(
+        hammer,
+        "#805039",
+        0,
+        hand.position.y - 0.046 + i * 0.029,
+        0.048,
+        0.06,
+        0.017,
+        0.026,
+      );
+    const forearm = cylinder(0.055, 0.095, 1, skin, 0, 0, 0, group(scene));
+    arms.push({ hand, forearm, side });
+  }
+  const wheel = group(scene, 1.29, 1.03, -50.48);
+  mesh(
+    new T.TorusGeometry(0.39, 0.045, 8, 32),
+    "#bd8344",
+    0,
+    0,
+    0,
+    wheel,
+  ).rotation.y = Math.PI / 2;
+  for (let i = 0; i < 4; i++)
+    box(0.05, 0.78, 0.043, "#94653c", 0, 0, 0, wheel).rotation.x =
+      (i * Math.PI) / 4;
+  const piston = group(scene, 1.9, 1.03, -51.4);
+  cylinder(0.16, 0.16, 0.9, "#ab7845", 0, 0, 0, piston).rotation.x =
+    Math.PI / 2;
+  cylinder(0.058, 0.058, 1.35, "#b1bdbc", 0, 0, -0.84, piston).rotation.x =
+    Math.PI / 2;
+  mesh(rock, "#65574b", 2, 1, -53.84).scale.set(0.73, 1.87, 1.07);
+  const linkage = box(0.045, 1, 0.065, "#d7ae72", 0, 0, 0, group(scene));
+  const up = new T.Vector3(0, 1, 0);
+  function connect(piece, start, end) {
+    piece.position.lerpVectors(start, end, 0.5);
+    piece.scale.y = start.distanceTo(end);
+    piece.quaternion.setFromUnitVectors(up, end.sub(start).normalize());
+  }
+  const sparks = group(scene);
+  const flash = new T.PointLight("#ff9234", 0, 3);
+  sparks.add(flash);
+  const embers = Array.from({ length: 38 }, (_, i) => {
+    const shard = new T.Mesh(
+      new T.BoxGeometry(0.009, 0.07, 0.009),
+      new T.MeshBasicMaterial({
+        color: i % 3 ? "#ffab33" : "#fff5b8",
+        toneMapped: false,
+      }),
+    );
+    sparks.add(shard);
+    return {
+      shard,
+      velocity: new T.Vector3(rand() * 6 - 3, 1 + rand() * 3, rand() * 4 - 2),
+    };
+  });
+  function burst(age, reduced, count) {
+    sparks.visible = age >= 0 && age < 0.48;
+    flash.intensity =
+      !reduced && sparks.visible ? 9 * Math.max(0, 1 - age * 9) : 0;
+    if (!sparks.visible) return;
+    embers.forEach(({ shard, velocity }, i) => {
+      shard.position.copy(velocity).multiplyScalar(age + 0.012);
+      shard.position.y -= 5 * age * age;
+      shard.visible = i < (reduced ? 6 : count) && shard.position.y > -0.04;
+      shard.scale.setScalar(1 - age * 1.95);
+      shard.quaternion.setFromUnitVectors(
+        up,
+        new T.Vector3(
+          velocity.x,
+          velocity.y - 10 * age,
+          velocity.z,
+        ).normalize(),
+      );
+    });
+  }
   // Bake static scenery by material so the rails and stone render in batches.
   scene.updateMatrixWorld(true);
   for (const material of materials.values()) {
@@ -156,34 +323,132 @@ export function createWorld(canvas) {
     scene.add(batch);
   }
 
-  let strikeAt=-1000;
-  function draw(now, heading, working, moving) {
-    const w=canvas.clientWidth, h=canvas.clientHeight;
-    if (canvas.width !== Math.floor(w*renderer.getPixelRatio()) || camera.aspect !== w/h) {
-      renderer.setSize(w,h,false);
-      camera.aspect=w/h;
+  let strikeAt = -1000;
+  let stride = 0,
+    clean = false;
+  const previous = player.clone();
+  function draw(now, heading, { working, walking, fallen, drill, reduced }) {
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
+    if (
+      canvas.width !== Math.floor(w * renderer.getPixelRatio()) ||
+      camera.aspect !== w / h
+    ) {
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
     }
-    lift=player.z<stops.dawn+.08 ? Math.min(1,lift+.045) : 0;
-    passedHammer.rotation.z=-1.52+lift*1.16;
-    passedHammer.position.y=.76+lift*.27;
-    const hit=Math.max(0,1-(now-strikeAt)/310);
-    camera.position.copy(player);
-    camera.position.y += moving ? Math.sin(now*.013)*.035 : 0;
-    camera.rotation.set(-.055-hit*.034,heading,0);
-    hammer.visible=working;
-    hammer.position.set(.34,-.36,-.68-hit*.22);
-    hammer.rotation.z=-.35-hit*1.1;
-    bill.rotation.y=raceBill.rotation.y=.44+Math.sin(now*.004)*.09;
-    for (const {cloud,x,z,offset} of steam) {
-      const age=(now/2100+offset)%1;
-      cloud.position.set(x-age*.63,2.1+age*1.7,z+age*.27);
-      cloud.scale.setScalar(.08+age*.4);
-      cloud.material.opacity=.28*(1-age);
+    lift = player.z < stops.dawn + 0.08 ? Math.min(1, lift + 0.045) : 0;
+    passedHammer.rotation.z = -1.52 + lift * 1.16;
+    passedHammer.position.y = 0.76 + lift * 0.27;
+    john.visible = walking;
+    // A member of the crew leads the walk out if John has died.
+    if (walking) {
+      carried.visible = !fallen;
+      materials.get(linen).color.set(fallen ? "#6d897d" : linen);
+      materials.get("#ac3827").color.set(fallen ? "#312921" : "#ac3827");
     }
-    fire.scale.y=.85+Math.sin(now*.013)*.15;
-    campLight.intensity=24+Math.sin(now*.017)*5;
-    renderer.render(scene,camera);
+    hammer.visible = working;
+    arms.forEach(({ forearm }) => {
+      forearm.visible = working;
+    });
+    sparks.visible = false;
+    flash.intensity = 0;
+    const crank = now * 0.016;
+    wheel.rotation.x = crank;
+    piston.position.z = -51.4 + 0.24 * Math.sin(crank);
+    connect(
+      linkage,
+      new T.Vector3(
+        1.25,
+        1.03 + 0.25 * Math.cos(crank),
+        -50.48 + 0.25 * Math.sin(crank),
+      ),
+      new T.Vector3(1.76, 1.03, piston.position.z - 0.29),
+    );
+
+    if (walking) {
+      const dx = player.x - previous.x,
+        dz = player.z - previous.z;
+      const distance = Math.hypot(dx, dz);
+      stride += distance * 4.1;
+      const turn = dx ? -Math.atan2(dx, Math.abs(dz)) : 0;
+      john.rotation.y = T.MathUtils.lerp(john.rotation.y, turn, 0.22);
+      john.position.set(player.x, 0.08, player.z);
+      const step = distance ? Math.sin(stride) : 0;
+      body.position.y = Math.abs(step) * 0.042;
+      for (const { hip, knee, arm, side } of limbs) {
+        hip.rotation.x = side * step * 0.56 + 0.12;
+        knee.rotation.x = -0.12 - Math.max(0, side * step) * 0.44;
+        arm.rotation.x = -side * step * (side === 1 ? 0.21 : 0.42);
+      }
+      camera.position.set(player.x * 0.65, 2.05, player.z + 3.35);
+      camera.lookAt(player.x, 1.08, player.z - 0.65);
+    } else if (working) {
+      const age = (now - strikeAt) / 1000;
+      const drop =
+        age < 0
+          ? 0
+          : age < 0.14
+            ? (age / 0.14) ** 2
+            : 1 - T.MathUtils.smoothstep(age, 0.18, 0.57);
+      const swing = drop * (clean ? 1 : 0.72);
+      const x = -0.76,
+        z = player.z;
+      camera.position.set(
+        x + 0.17,
+        1.62 - (reduced ? 0 : 0.32 * swing),
+        z + 0.55,
+      );
+      camera.rotation.set(
+        reduced ? -0.43 : -0.29 - 0.23 * swing,
+        0.08,
+        0,
+        "YXZ",
+      );
+      hammer.position.set(x + 0.29 * (1 - swing), 0.87 - 0.45 * swing, z - 0.4);
+      hammer.rotation.set(
+        -0.46 - (Math.PI / 2 - 0.46) * swing,
+        0,
+        -0.12 * (1 - swing),
+      );
+      for (const { forearm, side, hand } of arms) {
+        connect(
+          forearm,
+          new T.Vector3(x + side * 0.32, 0.74 - 0.19 * swing, z + 0.12),
+          hand.getWorldPosition(new T.Vector3()),
+        );
+      }
+      sparks.position.set(x, 0.23, z - 1.4);
+      if (clean) burst(age - 0.14, reduced, 38);
+    } else if (drill !== null) {
+      const pan = reduced ? 0.5 : T.MathUtils.smoothstep(drill, 0, 1);
+      camera.position.set(camera.aspect < 1 ? -1.24 : -0.89, 1.28 - 0.35 * pan, -49.3 - 1.85 * pan);
+      camera.lookAt(1.65, 1.14, -50.25 - 2.35 * pan);
+      sparks.position.set(1.88, 1.03, -52.84);
+      burst(((crank + Math.PI / 2) % (2 * Math.PI)) / 16, reduced, 16);
+    } else {
+      camera.position.copy(player);
+      camera.rotation.set(-0.055, heading, 0, "YXZ");
+    }
+    previous.copy(player);
+    bill.rotation.y = raceBill.rotation.y = 0.44 + Math.sin(now * 0.004) * 0.09;
+    for (const { cloud, x, z, offset } of steam) {
+      const age = (now / 2100 + offset) % 1;
+      cloud.position.set(x - age * 0.63, 2.1 + age * 1.7, z + age * 0.27);
+      cloud.scale.setScalar(0.08 + age * 0.4);
+      cloud.material.opacity = 0.28 * (1 - age);
+    }
+    fire.scale.y = 0.85 + Math.sin(now * 0.013) * 0.15;
+    campLight.intensity = 24 + Math.sin(now * 0.017) * 5;
+    renderer.render(scene, camera);
   }
-  return { player, draw, strike: () => { strikeAt=performance.now(); } };
+  return {
+    player,
+    draw,
+    strike: (time, success) => {
+      strikeAt = time;
+      clean = success;
+    },
+  };
 }

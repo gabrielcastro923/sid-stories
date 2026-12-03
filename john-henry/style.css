@@ -31,3 +31,27 @@ progress{width:100%;accent-color:var(--brass)}
 #race label:nth-child(2) progress{accent-color:#b9b8aa}
 @media(max-height:600px){main{min-height:calc(100svh - 4.5rem)}}
 ::selection{background:var(--brass);color:#1d140b}
+
+:is(.working,.walking,.cutscene) main {
+  position:fixed;
+  inset:auto 0 0;
+  min-height:0;
+  justify-content:center;
+  padding:12px;
+}
+.working canvas {height:calc(100% - 200px)}
+.walking canvas {height:calc(100% - 130px)}
+.working #panel,.walking #walk,.cutscene #panel {padding:14px 20px;border-radius:12px}
+.working h1,.cutscene h1 {font-size:1.65rem}
+.working #line {font-size:.85rem;margin:.35rem 0}
+.working #race {margin:.45rem 0}
+.working #cue {margin:.65rem 0 0;line-height:44px;font-size:.86rem}
+.working #actions {float:right;margin-top:-44px}
+.cutscene #panel {width:auto;display:flex;align-items:center;gap:2rem}
+.cutscene #line {display:none}
+@media(max-height:540px) and (orientation:landscape){
+  :is(.working,.walking) canvas {width:52%;height:100%}
+  :is(.working,.walking) main {left:52%;padding:6px}
+  .working #panel,.walking #walk {padding:10px}
+  .working #race label {grid-template-columns:5rem 1fr 3.6rem}
+}

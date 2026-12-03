@@ -14,6 +14,7 @@ try {
 } catch {
   $('world').hidden = true;
 }
+let cutscene=null;
 let state, task, walk, lastFrame, heading = 0, audio, audible = false;
 const keys = new Set();
 const pointers = new Map();
@@ -23,9 +24,9 @@ const bindings = {
   a:'left', ArrowLeft:'left', d:'right', ArrowRight:'right',
 };
 
-function sound(kind) {
+function sound(kind, delay=0) {
   if (!audible || audio?.state !== 'running') return;
-  const start=audio.currentTime;
+  const start=audio.currentTime+delay;
   const oscillator=audio.createOscillator(), gain=audio.createGain();
   oscillator.type=kind==='hit' ? 'triangle' : 'sine';
   oscillator.frequency.setValueAtTime(kind==='hit' ? 640 : 72,start);
@@ -55,6 +56,7 @@ function act(n) {
 }
 function panel(title, line, options, focus=true) {
   document.querySelectorAll('[data-reflection]').forEach(node=>node.remove());
+  document.body.className='';
   $('walk').hidden=true;
   $('panel').hidden=false;
   $('timing').hidden=true;
@@ -77,6 +79,7 @@ function travel(stop, label, arrive) {
     panel(acts[['bill','machine','camp','race','dawn'].indexOf(stop)], label, [['Continue',arrive]]);
     return;
   }
+  document.body.className='walking';
   walk={z:stops[stop], label, arrive};
   $('panel').hidden=true;
   $('walk').hidden=false;
@@ -195,7 +198,10 @@ function endRound() {
   state.machine+=MACHINE_STEP;
   state.round++;
   if (state.round<ROUNDS && state.strength>-42) {
-    round();
+    if (!world) return round();
+    cutscene={start:performance.now(), beat:-1};
+    panel('Steam drill', '', [['Skip',finishCutscene]]);
+    document.body.className='cutscene';
     return;
   }
   if (state.round<ROUNDS) state.machine=ROUNDS*MACHINE_STEP;
@@ -206,6 +212,10 @@ function endRound() {
     travel('dawn','Follow the morning light to Polly Ann.', () => epilogue(verdict));
   }]]);
   meters();
+}
+function finishCutscene() {
+  cutscene=null;
+  round();
 }
 function epilogue(verdict) {
   heading=.3;
@@ -238,6 +248,7 @@ function timing(count,period,practice,finish,depth=0) {
   button.onclick=strike;
   $('actions').append(button);
   if (!practice) meters();
+  document.body.className='working';
   $('timing').hidden=false;
   $('track').hidden=reducedMotion.matches;
   const support=practice ? 0 : Math.max(-2,Math.min(6,state.trust))*.009;
@@ -257,9 +268,11 @@ function strike() {
   const phase=beat-index;
   if (!task || task.used) return;
   task.used=true;
-  world?.strike();
-  sound('hit');
-  if (phase>=task.from && phase<=task.to) {
+  const clean=phase>=task.from && phase<=task.to;
+  task.swingAt=performance.now();
+  world?.strike(task.swingAt,clean);
+  sound(clean ? 'hit' : 'beat',clean && world ? .14 : 0);
+  if (clean) {
     task.hits++;
     task.cue='Clean strike';
     if (!task.practice) updateRaceReading(0,state.depth+task.hits*task.depth);
@@ -272,6 +285,7 @@ function updateTiming(now) {
   const beat=Math.max(0,(now-task.start)/task.period);
   const index=Math.floor(beat);
   if (index>=task.count) {
+    if (world && now-task.swingAt<580) return;
     const {finish,hits}=task;
     task=null;
     finish(hits);
@@ -328,7 +342,7 @@ for (const button of $('arrows').querySelectorAll('button')) {
 function frame(now) {
   const dt=Math.max(0,Math.min(.12,(now-(lastFrame ?? now))/1000));
   lastFrame=now;
-  let moving=false;
+
   if (walk) {
     const moves=new Set([...Array.from(keys,key=>bindings[key]),...pointers.values()]);
     const dx=Number(moves.has('right'))-Number(moves.has('left'));
@@ -336,24 +350,40 @@ function frame(now) {
     const step=dt*3.8/(Math.hypot(dx,dz)||1);
     position.x=Math.max(-1.15,Math.min(1.15,position.x+dx*step));
     position.z=Math.max(walk.z,Math.min(5,position.z+dz*step));
-    moving=Boolean(dx || dz);
+
     const distance=Math.max(0,position.z-walk.z);
     const waypoint=`${walk.label} · ${Math.ceil(distance)} m`;
     if ($('waypoint').textContent!==waypoint) $('waypoint').textContent=waypoint;
     if (distance<.05) {
       const {arrive}=walk;
+      position.x=0;
+      position.z=walk.z;
       walk=null;
       arrive();
     }
   }
   if (task) updateTiming(now);
-  world?.draw(now,heading,Boolean(task),moving && !reducedMotion.matches);
+  if (cutscene) {
+    const beat=Math.floor((now*.016+Math.PI/2)/(Math.PI*2));
+    if (cutscene.beat!==beat) sound('beat');
+    cutscene.beat=beat;
+    if (now-cutscene.start>=3200) finishCutscene();
+  }
+  world?.draw(now,heading,{
+    working:Boolean(task), walking:Boolean(walk), fallen:state.strength<=0,
+    drill:cutscene ? (now-cutscene.start)/3200 : null,
+    reduced:reducedMotion.matches,
+  });
   requestAnimationFrame(frame);
 }
 let hiddenAt;
 document.addEventListener('visibilitychange',() => {
   if (document.hidden) hiddenAt=performance.now();
-  else if (task && hiddenAt!==undefined) task.start+=performance.now()-hiddenAt;
+  else if (hiddenAt!==undefined) {
+    const paused=performance.now()-hiddenAt;
+    if (task) task.start+=paused;
+    if (cutscene) cutscene.start+=paused;
+  }
 });
 start();
 requestAnimationFrame(frame);
