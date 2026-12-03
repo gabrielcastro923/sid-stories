@@ -1,5 +1,5 @@
 import { createAudio } from "./audio.js";
-import { drawPanel } from "./panels.js";
+import { panelImage } from "./panels.js";
 import {
   BOARDS,
   BRIDGE,
@@ -26,6 +26,7 @@ const chapterEl = document.querySelector("#chapter");
 const whisperEl = document.querySelector("#whisper");
 const pushHint = document.querySelector("#push-hint");
 const storyboard = document.querySelector("#storyboard");
+const illustrations = [panelImage(BOARDS[0].art)];
 const boardArt = document.querySelector("#board-art");
 const boardLine = document.querySelector("#board-line");
 const boardNum = document.querySelector("#board-num");
@@ -155,7 +156,9 @@ if (!world) {
 
   function renderBoard() {
     const panel = BOARDS[state.index];
-    boardArt.innerHTML = drawPanel(panel.art);
+    boardArt.replaceChildren(illustrations[state.index] ??= panelImage(panel.art));
+    const next = state.index + 1;
+    if (next < BOARDS.length) illustrations[next] ??= panelImage(BOARDS[next].art);
     boardLine.textContent = panel.text;
     boardLine.classList.remove("fresh");
     void boardLine.offsetWidth;

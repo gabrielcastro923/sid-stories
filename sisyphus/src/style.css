@@ -290,17 +290,19 @@ kbd {
   z-index: 2;
   top: 0.85rem;
   left: 1rem;
-  background: transparent;
-  color: rgba(244, 241, 234, 0.46);
+  background: #141211e6;
+  border-radius: 6px;
+  color: #fff7e8;
   font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
   font-weight: 300;
   font-size: 0.72rem;
   letter-spacing: 0.28em;
-  padding: 0;
+  padding: 0.4rem 0.65rem;
 }
 
 #board-art,
-#board-art svg {
+#board-art img {
+  object-fit: cover;
   display: block;
   width: 100%;
   height: 100%;
