@@ -3,205 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sid stories</title>
-    <meta
-      name="description"
-      content="Play Sisyphus, Next Spring, Siddhartha, and John Henry. Peek at a glass tile to see what you do and what you learn."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121826'/%3E%3Crect x='6' y='6' width='20' height='20' rx='5' fill='none' stroke='%23ffffff' stroke-opacity='0.8'/%3E%3C/svg%3E"
-    />
+    <title>Sid Stories</title>
+    <meta name="description" content="Play four interactive stories. Climb with Sisyphus, mend a fence with Donkey, walk with Siddhartha or race the drill as John Henry." />
+    <link rel="icon" href="/src/mark.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      try {
+        if (localStorage.getItem("sid-theme") === "dark") document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
   </head>
   <body>
-    <main class="page">
-      <header class="mast">
-        <p class="eyebrow">A short shelf</p>
-        <h1>Sid stories</h1>
-        <p class="hint" id="hint">
-          Hover a tile to read what you do and what you learn. Click it, or
-          press Enter, to play.
-        </p>
-      </header>
-
-      <section class="shelf" aria-label="Games">
-        <article class="tile tile-sisyphus">
-          <a
-            class="cover"
-            href="/sisyphus"
-            aria-expanded="false"
-            aria-controls="teaser-sisyphus"
-            aria-labelledby="title-sisyphus"
-            aria-describedby="teaser-sisyphus"
-          >
-            <span class="glass">
-              <span class="scene">
-                <svg viewBox="0 0 400 400" role="img" aria-label="A stone on a rising slope">
-                  <defs>
-                    <linearGradient id="sky-s" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#2a211c" />
-                      <stop offset="0.55" stop-color="#8a5340" />
-                      <stop offset="1" stop-color="#e0a36a" />
-                    </linearGradient>
-                    <linearGradient id="slope" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#f0c49a" />
-                      <stop offset="1" stop-color="#8d4d2c" />
-                    </linearGradient>
-                    <radialGradient id="stone" cx="36%" cy="32%" r="68%">
-                      <stop offset="0" stop-color="#efe8de" />
-                      <stop offset="0.42" stop-color="#8d847a" />
-                      <stop offset="1" stop-color="#2e2925" />
-                    </radialGradient>
-                  </defs>
-                  <rect width="400" height="400" fill="url(#sky-s)" />
-                  <polygon points="0,248 400,168 400,400 0,400" fill="url(#slope)" />
-                  <ellipse cx="262" cy="214" rx="86" ry="18" fill="#000" opacity="0.28" />
-                  <circle cx="258" cy="168" r="74" fill="url(#stone)" />
-                  <g fill="#1a120e">
-                    <circle cx="148" cy="196" r="16" />
-                    <path d="M128 214 h42 v52 h-42 z" />
-                    <path d="M166 228 L236 176 L248 188 L178 244 Z" />
-                    <path d="M132 262 l18 36 h16 l8 -28 z" />
-                  </g>
-                </svg>
-              </span>
-              <p class="teaser" id="teaser-sisyphus">
-                Push a boulder up a hill and watch it roll back, then choose rage, numbness, or walking it on purpose. The work will be at your feet again, and the hour you spend on it is still yours.
-              </p>
-              <span class="name" id="title-sisyphus">
-                <span class="name-main">Sisyphus</span>
-              </span>
-            </span>
-          </a>
-        </article>
-
-        <article class="tile tile-spring">
-          <a
-            class="cover"
-            href="/next-spring"
-            aria-expanded="false"
-            aria-controls="teaser-spring"
-            aria-labelledby="title-spring"
-            aria-describedby="teaser-spring"
-          >
-            <span class="glass">
-              <span class="scene">
-                <svg viewBox="0 0 400 400" role="img" aria-label="A shared fence with one new rail and one gap">
-                  <defs>
-                    <linearGradient id="sky-n" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#16324a" />
-                      <stop offset="1" stop-color="#8fd0ea" />
-                    </linearGradient>
-                    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#7dcea0" />
-                      <stop offset="1" stop-color="#2f7a49" />
-                    </linearGradient>
-                    <linearGradient id="rail-new" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#f3e2b0" />
-                      <stop offset="1" stop-color="#c9a15a" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="400" height="400" fill="url(#sky-n)" />
-                  <circle cx="312" cy="78" r="28" fill="#f4e2b0" opacity="0.9" />
-                  <polygon points="0,230 400,188 400,400 0,400" fill="url(#field)" />
-                  <g>
-                    <rect x="54" y="168" width="12" height="96" fill="#a56b3d" />
-                    <rect x="66" y="168" width="5" height="96" fill="#6b4124" />
-                    <rect x="128" y="160" width="12" height="108" fill="#a56b3d" />
-                    <rect x="140" y="160" width="5" height="108" fill="#6b4124" />
-                    <rect x="202" y="168" width="12" height="96" fill="#a56b3d" />
-                    <rect x="214" y="168" width="5" height="96" fill="#6b4124" />
-                    <rect x="276" y="160" width="12" height="108" fill="#a56b3d" />
-                    <rect x="288" y="160" width="5" height="108" fill="#6b4124" />
-                    <rect x="350" y="168" width="12" height="96" fill="#a56b3d" />
-                    <rect x="362" y="168" width="5" height="96" fill="#6b4124" />
-                    <rect x="70" y="188" width="60" height="10" fill="#7a4a2a" />
-                    <rect x="144" y="180" width="60" height="12" fill="url(#rail-new)" />
-                    <rect x="216" y="188" width="18" height="8" fill="#7a4a2a" />
-                    <rect x="292" y="188" width="60" height="10" fill="#7a4a2a" />
-                    <rect x="70" y="228" width="60" height="8" fill="#6d4328" />
-                    <rect x="144" y="228" width="60" height="8" fill="#6d4328" />
-                    <rect x="218" y="228" width="60" height="8" fill="#6d4328" />
-                    <rect x="292" y="228" width="60" height="8" fill="#6d4328" />
-                  </g>
-                </svg>
-              </span>
-              <p class="teaser" id="teaser-spring">
-                Each spring, fix a shared fence or skip it — Donkey remembers. In a one-time dilemma betrayal looks clever; when you will see each other next spring, showing up wins, and forgiving one honest miss works better than keeping score.
-              </p>
-              <span class="name" id="title-spring">
-                <span class="name-main">Next Spring</span>
-                <span class="kicker">Shrek and Donkey</span>
-              </span>
-            </span>
-          </a>
-        </article>
-
-        <article class="tile tile-siddhartha">
-          <a
-            class="cover"
-            href="/siddhartha"
-            aria-expanded="false"
-            aria-controls="teaser-siddhartha"
-            aria-labelledby="title-siddhartha"
-            aria-describedby="teaser-siddhartha"
-          >
-            <span class="glass">
-              <span class="scene">
-                <svg viewBox="0 0 400 400" role="img" aria-label="A figure walking beside a river">
-                  <defs>
-                    <linearGradient id="sky-h" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#1c2430" />
-                      <stop offset="0.55" stop-color="#6d7c86" />
-                      <stop offset="1" stop-color="#e4c48a" />
-                    </linearGradient>
-                    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#d7e4ea" />
-                      <stop offset="1" stop-color="#3e6d78" />
-                    </linearGradient>
-                    <linearGradient id="bank" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#c4b48a" />
-                      <stop offset="1" stop-color="#6d5a3a" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="400" height="400" fill="url(#sky-h)" />
-                  <circle cx="286" cy="92" r="22" fill="#f3e2bc" opacity="0.85" />
-                  <polygon points="0,168 400,148 400,214 0,232" fill="#243038" />
-                  <polygon points="0,206 400,188 400,292 0,312" fill="url(#river)" />
-                  <polygon points="0,286 400,268 400,400 0,400" fill="url(#bank)" />
-                  <g fill="#2a241c">
-                    <rect x="78" y="214" width="10" height="78" />
-                    <circle cx="83" cy="206" r="28" />
-                    <rect x="248" y="228" width="8" height="64" />
-                    <circle cx="252" cy="222" r="20" />
-                  </g>
-                  <g fill="#1a1612">
-                    <circle cx="168" cy="292" r="14" />
-                    <path d="M154 308 h28 v46 h-28 z" />
-                    <path d="M158 348 l-16 28 h14 l10 -20 z" />
-                    <path d="M176 348 l8 28 h14 l-6 -28 z" />
-                  </g>
-                </svg>
-              </span>
-              <p class="teaser" id="teaser-siddhartha">
-                Walk the river and listen. The way is not taught; you hear it by staying with the life in front of you.
-              </p>
-              <span class="name" id="title-siddhartha">
-                <span class="name-main">Siddhartha</span>
-              </span>
-            </span>
-          </a>
-        </article>
-        <article class="tile">
-          <a class="cover" href="/john-henry" aria-expanded="false" aria-controls="teaser-henry" aria-labelledby="title-henry" aria-describedby="teaser-henry">
-            <span class="glass">
-              <span class="scene"><img class="henry-cover" src="/john-henry/cover.webp" alt="" /></span>
-              <p class="teaser" id="teaser-henry">Find your rhythm with Li’l Bill. Then race the steam drill and decide what the crew can afford to lose.</p>
-              <span class="name" id="title-henry"><span class="name-main">John Henry</span><span class="kicker">The steel-driving man</span></span>
-            </span>
-          </a>
-        </article>
-      </section>
+    <header>
+      <div class="brand"><img src="/src/mark.svg" alt="" width="36" height="36" />Sid Stories</div>
+      <button id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="moon" d="M20.5 14.5a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </header>
+    <main>
+      <h1>Choose a story</h1>
+      <div class="stories">
+        <a class="story" href="/sisyphus" aria-label="Play Sisyphus" aria-describedby="sisyphus">
+          <div class="art"><img src="/src/covers/sisyphus.webp" alt="" /></div>
+          <h2>Sisyphus<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></h2>
+          <p id="sisyphus">Push the stone uphill. Choose how to face the climb again.</p>
+        </a>
+        <a class="story" href="/next-spring" aria-label="Play Next Spring" aria-describedby="next-spring">
+          <div class="art"><img src="/src/covers/next-spring.webp" alt="" /></div>
+          <h2>Next Spring<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></h2>
+          <p id="next-spring">Mend the fence or walk away. Donkey will remember next spring.</p>
+        </a>
+        <a class="story" href="/siddhartha" aria-label="Play Siddhartha" aria-describedby="siddhartha">
+          <div class="art"><img src="/src/covers/siddhartha.webp" alt="" /></div>
+          <h2>Siddhartha<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></h2>
+          <p id="siddhartha">Follow the river and listen to the people you meet along its banks.</p>
+        </a>
+        <a class="story" href="/john-henry" aria-label="Play John Henry" aria-describedby="john-henry">
+          <div class="art"><img src="/src/covers/john-henry.webp" alt="" /></div>
+          <h2>John Henry<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></h2>
+          <p id="john-henry">Find your rhythm with Li’l Bill and race the steam drill.</p>
+        </a>
+      </div>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -1,63 +1,21 @@
-import "@fontsource/inter/latin-300.css";
-import "@fontsource/inter/latin-400.css";
-import "./style.css";
+const theme = document.querySelector("#theme");
+const root = document.documentElement;
 
-const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-const tiles = [...document.querySelectorAll(".tile")];
-let usingKeyboard = false;
-
-const buttonOf = (tile) => tile.querySelector(".cover");
-
-function closeTile(tile) {
-  tile.classList.remove("is-open", "is-key");
-  buttonOf(tile).setAttribute("aria-expanded", "false");
+function syncTheme() {
+  const dark = root.classList.contains("dark");
+  theme.setAttribute("aria-pressed", String(dark));
+  theme.title = dark ? "Use light mode" : "Use dark mode";
 }
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Tab") usingKeyboard = true;
-});
-
-for (const tile of tiles) {
-  const button = buttonOf(tile);
-
-  button.addEventListener("focus", () => {
-    if (usingKeyboard) tile.classList.add("is-key");
-    if (usingKeyboard || finePointer.matches || tile.classList.contains("is-open")) {
-      button.setAttribute("aria-expanded", "true");
-    }
-  });
-
-  button.addEventListener("blur", () => {
-    tile.classList.remove("is-key");
-    if (!tile.classList.contains("is-open")) {
-      button.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  tile.addEventListener("mouseenter", () => {
-    if (finePointer.matches) button.setAttribute("aria-expanded", "true");
-  });
-
-  tile.addEventListener("mouseleave", () => {
-    if (finePointer.matches && document.activeElement !== button) {
-      button.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-document.addEventListener("pointerdown", (event) => {
-  usingKeyboard = false;
-  if (finePointer.matches) return;
-  for (const tile of tiles) {
-    if (!tile.contains(event.target)) closeTile(tile);
+theme.addEventListener("click", () => {
+  const dark = root.classList.toggle("dark");
+  syncTheme();
+  try {
+    localStorage.setItem("sid-theme", dark ? "dark" : "light");
+  } catch {
+    // Switching still works when storage is blocked.
   }
 });
 
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
-  for (const tile of tiles) {
-    closeTile(tile);
-    if (document.activeElement === buttonOf(tile)) buttonOf(tile).blur();
-  }
-});
-
+syncTheme();
+theme.hidden = false;
